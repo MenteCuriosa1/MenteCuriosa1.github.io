@@ -3,27 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Mente Curiosa? · Ciencia y dinero en 60 segundos</title>
+<title>¿Mente Curiosa? · Ciencia, tecnología y dinero en 60 segundos</title>
+<meta name="description" content="¿Mente Curiosa? es un canal de videos cortos en plastilina 3D que explica en 60 segundos cómo funciona el mundo: ciencia, tecnología y dinero, en español latino.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="1024x1024" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="¿Mente Curiosa?">
+<meta property="og:description" content="Lo complicado, explicado fácil (y con risa) en 60 segundos.">
+<meta property="og:image" content="https://mentecuriosa1.github.io/logo.png">
 <style>
-  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; background:#0B1226; color:#F1F5F9; line-height:1.6; }
-  main { max-width:680px; margin:0 auto; padding:56px 24px; }
-  h1 { font-size:2.4rem; margin:0 0 8px; }
-  h1 span { color:#FACC15; }
-  p { font-size:1.1rem; color:#CBD5E1; }
-  a.boton { display:inline-block; margin-top:16px; padding:14px 22px; border-radius:12px; background:#FACC15; color:#0B1226; font-weight:800; text-decoration:none; }
-  footer { margin-top:56px; font-size:.95rem; color:#94A3B8; }
-  footer a { color:#93C5FD; }
+  :root { --noche:#0B1226; --noche2:#13294F; --turq:#22D3EE; --amar:#FACC15; --texto:#F1F5F9; --suave:#CBD5E1; --gris:#94A3B8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; background:var(--noche); color:var(--texto); line-height:1.6; }
+  a { color:#93C5FD; }
+  .envoltura { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { position:sticky; top:0; z-index:5; background:rgba(11,18,38,.94); border-bottom:1px solid #1E2B4D; }
+  header .envoltura { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; padding-top:10px; padding-bottom:10px; }
+  .marca { display:flex; align-items:center; gap:10px; color:var(--texto); text-decoration:none; font-weight:900; font-size:1.15rem; }
+  .marca img { width:44px; height:44px; border-radius:50%; }
+  .marca span { color:var(--amar); }
+  nav { display:flex; flex-wrap:wrap; gap:6px 18px; font-weight:700; font-size:.95rem; }
+  nav a { color:var(--suave); text-decoration:none; }
+  nav a:hover { color:var(--turq); }
+  .hero { padding:64px 0 48px; display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; }
+  .hero h1 { font-size:clamp(2.1rem, 5vw, 3.3rem); line-height:1.1; margin:0 0 16px; }
+  .hero h1 span { color:var(--amar); }
+  .hero p { font-size:1.15rem; color:var(--suave); margin:0 0 12px; }
+  .hero img { width:100%; max-width:380px; justify-self:center; border-radius:50%; box-shadow:0 20px 60px rgba(34,211,238,.25); }
+  .botones { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+  .boton { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:800; text-decoration:none; }
+  .boton.amar { background:var(--amar); color:var(--noche); }
+  .boton.linea { border:2px solid var(--turq); color:var(--turq); }
+  section { padding:48px 0; border-top:1px solid #1E2B4D; }
+  h2 { font-size:1.9rem; margin:0 0 8px; }
+  p.sub { color:var(--gris); margin:0 0 28px; }
+  .tarjetas { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; }
+  .tarjeta { background:var(--noche2); border:1px solid #23396A; border-radius:18px; padding:22px; }
+  .tarjeta h3 { margin:6px 0; font-size:1.2rem; }
+  .tarjeta p { margin:0; color:var(--suave); }
+  .emoji { font-size:2rem; }
+  .videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; }
+  .video { background:var(--noche2); border:1px solid #23396A; border-radius:18px; overflow:hidden; text-decoration:none; color:var(--texto); transition:transform .15s; }
+  .video:hover { transform:translateY(-4px); }
+  .video img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; }
+  .video div { padding:12px 14px 16px; font-weight:700; }
+  .video small { display:block; color:var(--gris); font-weight:600; margin-top:4px; }
+  .pasos { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:18px; }
+  .paso { background:var(--noche2); border-radius:18px; padding:20px; border-left:5px solid var(--turq); color:var(--suave); }
+  .paso b { color:var(--turq); }
+  .legal { background:var(--noche2); border:1px solid #23396A; border-radius:18px; padding:24px; }
+  .legal ul { margin:8px 0 0; padding-left:20px; color:var(--suave); font-size:1.1rem; }
+  footer { padding:36px 0 48px; border-top:1px solid #1E2B4D; color:var(--gris); font-size:.95rem; }
+  footer .envoltura { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+  footer nav a { color:#93C5FD; }
+  @media (max-width:760px) { .hero { grid-template-columns:1fr; text-align:center; padding-top:36px; } .botones { justify-content:center; } .hero img { max-width:220px; order:-1; } nav { font-size:.85rem; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>¿Mente <span>Curiosa</span>?</h1>
-  <p>Videos cortos y divertidos, en plastilina 3D, que explican en 60 segundos cómo funciona el mundo: ciencia, tecnología y dinero, en español latino.</p>
-  <p>Esta página es el sitio oficial del canal. La aplicación "Mente Curiosa" solo la usa el dueño del canal para programar y subir sus propios videos a YouTube.</p>
-  <a class="boton" href="https://www.youtube.com/@MenteCuriosa-z7w">Ver el canal en YouTube</a>
-  <footer>
-    <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a>
-  </footer>
+
+<header>
+  <div class="envoltura">
+    <a class="marca" href="index.html"><img src="favicon-192.png" alt="Logo de ¿Mente Curiosa?">¿Mente <span>Curiosa</span>?</a>
+    <nav>
+      <a href="#canal">El canal</a>
+      <a href="#videos">Videos</a>
+      <a href="#personajes">Personajes</a>
+      <a href="#app">La app</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="envoltura">
+
+  <div class="hero">
+    <div>
+      <h1>Lo complicado, explicado fácil <span>(y con risa)</span> en 60 segundos.</h1>
+      <p>¿Mente Curiosa? es un canal de videos cortos en <strong>plastilina 3D</strong> que responde las preguntas de todos los días: ¿por qué el cielo es azul?, ¿por qué todo sube de precio?, ¿cómo viaja un mensaje de WhatsApp?</p>
+      <p>Ciencia, tecnología y dinero, en español latino y para toda la familia.</p>
+      <div class="botones">
+        <a class="boton amar" href="https://www.youtube.com/@MenteCuriosa-z7w">▶ Ver el canal en YouTube</a>
+        <a class="boton linea" href="#videos">Ver los videos</a>
+      </div>
+    </div>
+    <img src="logo.png" alt="Mente, el cerebrito turquesa de plastilina con su lupa, mascota del canal" width="380" height="380">
+  </div>
+
+  <section id="canal">
+    <h2>El canal</h2>
+    <p class="sub">Un dato curioso cada día, contado por personajes de plastilina.</p>
+    <div class="tarjetas">
+      <div class="tarjeta"><div class="emoji">🔬</div><h3>Ciencia</h3><p>El cielo, el mar, el cuerpo humano y los misterios de la naturaleza, sin palabras raras.</p></div>
+      <div class="tarjeta"><div class="emoji">💰</div><h3>Dinero</h3><p>Inflación, interés compuesto, tarjetas de crédito: lo que nadie te explicó en la escuela.</p></div>
+      <div class="tarjeta"><div class="emoji">📱</div><h3>Tecnología</h3><p>Cómo funcionan el GPS, WhatsApp y la inteligencia artificial que usas todos los días.</p></div>
+      <div class="tarjeta"><div class="emoji">✅</div><h3>Datos verificados</h3><p>Cada video se basa en fuentes confiables, que aparecen en su descripción.</p></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos</h2>
+    <p class="sub">Shorts verticales de 60 segundos. Toca uno para verlo en YouTube.</p>
+    <div class="videos">
+      <a class="video" href="https://youtube.com/shorts/4c7YZssod6s"><img src="img/video-01.jpg" alt="Miniatura: ¿Por qué el cielo es azul?" loading="lazy"><div>¿Por qué el cielo es AZUL? Culpa de un color inquieto<small>🔬 Ciencia</small></div></a>
+      <a class="video" href="https://youtube.com/shorts/Bld-A-b8SR0"><img src="img/video-02.jpg" alt="Miniatura: ¿Por qué todo sube de precio?" loading="lazy"><div>¿Por qué TODO sube de precio? La inflación fácil<small>💰 Dinero</small></div></a>
+      <a class="video" href="https://youtube.com/shorts/ms00SW0Qh84"><img src="img/video-03.jpg" alt="Miniatura: ¿Cómo viaja tu hola en un segundo?" loading="lazy"><div>¿Cómo viaja tu "hola" en un segundo?<small>📱 Tecnología</small></div></a>
+    </div>
+    <p style="margin-top:22px"><a class="boton linea" href="https://www.youtube.com/@MenteCuriosa-z7w/shorts">Ver todos los videos →</a></p>
+  </section>
+
+  <section id="personajes">
+    <h2>Personajes</h2>
+    <p class="sub">La idea se vuelve personaje, y cada uno tiene su propia personalidad.</p>
+    <div class="tarjetas">
+      <div class="tarjeta"><div class="emoji">🧠</div><h3>Mente</h3><p>El cerebrito turquesa con lupa. Es el narrador: curioso, presumido y un poco exagerado.</p></div>
+      <div class="tarjeta"><div class="emoji">💧</div><h3>Holi</h3><p>Un blob turquesa muy expresivo, el primero en meterse en problemas.</p></div>
+      <div class="tarjeta"><div class="emoji">💵</div><h3>Billetín</h3><p>El billete que explica el dinero. Se encoge cuando hay inflación.</p></div>
+      <div class="tarjeta"><div class="emoji">🥄</div><h3>La Abuela-cuchara</h3><p>Sabia, terca y la que siempre tiene la última palabra.</p></div>
+    </div>
+  </section>
+
+  <section id="app">
+    <h2>La app "Mente Curiosa"</h2>
+    <p class="sub">La herramienta que usa el canal para publicar sus propios videos.</p>
+    <div class="pasos">
+      <div class="paso"><b>1. Se crea el video.</b><br>El dueño del canal prepara cada Short: guion, voz y animación.</div>
+      <div class="paso"><b>2. Se programa en YouTube.</b><br>La app sube el video al canal propio con la API de YouTube y lo programa a su hora.</div>
+      <div class="paso"><b>3. Borrador en TikTok.</b><br>La app envía el mismo video a la bandeja de borradores de la cuenta propia de TikTok (Content Posting API).</div>
+      <div class="paso"><b>4. El dueño lo publica.</b><br>En la app de TikTok, el dueño revisa el borrador, escribe la descripción y toca Publicar.</div>
+    </div>
+    <p style="color:var(--suave);margin-top:18px">La app es privada: solo la usa el dueño del canal con sus propias cuentas. No pide datos a los espectadores ni a otras personas.</p>
+  </section>
+
+  <section id="legal">
+    <h2>Privacidad y términos</h2>
+    <div class="legal">
+      <p style="margin:0;color:var(--suave)">Qué datos usa la app, cómo se guardan, cómo retirar el permiso y las reglas de uso:</p>
+      <ul>
+        <li><a href="privacidad.html"><strong>Política de Privacidad</strong></a></li>
+        <li><a href="terminos.html"><strong>Términos de Servicio</strong></a></li>
+      </ul>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="envoltura">
+    <div>© 2026 ¿Mente Curiosa? · Contenido educativo y de entretenimiento.</div>
+    <nav>
+      <a href="privacidad.html">Política de Privacidad</a>
+      <a href="terminos.html">Términos de Servicio</a>
+      <a href="https://www.youtube.com/@MenteCuriosa-z7w">YouTube</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>
